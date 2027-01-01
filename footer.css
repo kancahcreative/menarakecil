@@ -1,0 +1,9 @@
+.mk-footer{background:#151515;color:#fff;border-top:1px solid #ffffff1f;padding:48px clamp(16px,2.5vw,40px) 20px;font:500 14px/1.7 Poppins,sans-serif}
+.mk-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.mk-logo{display:flex;align-items:center;gap:10px;font:400 22px Anton,sans-serif}.mk-logo img{width:64px;height:64px}
+.mk-about p{max-width:340px;color:#aaa;margin:10px 0 0;font-size:13px}
+.mk-footer nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:static;padding:0;background:none}
+.mk-footer h2{font:700 15px Poppins,sans-serif;color:#ffc814;margin:0 0 6px;text-transform:none;letter-spacing:0}
+.mk-footer a:hover{color:#ffc814}
+.mk-copy{border-top:1px solid #ffffff1f;margin:36px 0 0;padding-top:18px;text-align:center;color:#aaa;font-size:12px}.mk-copy a{color:#ffc814;text-decoration:underline}
+@media(max-width:800px){.mk-cols{grid-template-columns:repeat(2,1fr);gap:28px 16px}.mk-about{grid-column:1/-1}}
