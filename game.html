@@ -17,7 +17,7 @@ input,button{font:inherit;border:2px solid #2a1420;border-radius:10px;padding:8p
 </style></head><body>
 <button id="snd" hidden style="position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px))">Matikan suara</button><button id="act" hidden></button><div id="dlg" hidden><b id="who"></b><p id="say"></p><button id="ok">Lanjut</button><div class="r" id="pil" hidden><button id="p1">Buka pintunya</button><button id="p2">Tetap tutup</button></div></div><div id="tag" hidden></div><div id="tip"><b id="bab"></b><br>Geser layar atau WASD untuk jalan</div>
 <div id="net" style="position:fixed;left:10px;bottom:8px;color:#fff"></div><div id="m"><a href="index.html">Kembali ke Menara Kecil</a><h1>Tahlilan di rumah Alya</h1>
-<input id="n" maxlength="14" placeholder="Nama kamu" aria-label="Nama kamu">
+<input id="n" maxlength="14" placeholder="Masukkan namamu" aria-label="Masukkan namamu" autocomplete="off">
 <div class="r" id="c"></div><div class="r s" id="k" title="Warna kulit"></div><div class="r s" id="b" title="Warna baju"></div>
 <button id="go">Datang tahlilan</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -132,7 +132,8 @@ $('p2').onclick=()=>end_('Pintu tetap tertutup. Di luar hujan. HP bergetar: “K
 $('act').onclick=talk;
 $('ok').onclick=()=>{$('ok').blur();if(++li<lines.length)return show();if(step==Q_.length){li--;$('say').textContent='Kamu bantu Alya memutuskan:';$('ok').hidden=true;$('pil').hidden=false;return}$('dlg').hidden=true;scene()};
 addEventListener('keydown',e=>{if(play&&e.code=='KeyE')talk()});scene();
-try{$('n').value=localStorage.nama||''}catch(e){}
+let play=false,drag=null,vx=0,vz=0,t=0,last=0;const keys={};
+
 $('go').onclick=()=>{music();$('snd').hidden=false;const n=$('n').value.trim()||'Tamu';try{localStorage.nama=n}catch(e){}$('tag').textContent=n;$('tag').hidden=false;$('m').hidden=true;$('m').style.display='none';$('tip').style.display='block';play=true;document.activeElement.blur()};
 addEventListener('keydown',e=>{keys[e.code]=1});addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;drag=null});
 $('snd').onclick=()=>{if(!ac)return;const on=vol.gain.value>0;vol.gain.value=on?0:.8;$('snd').textContent=on?'Nyalakan suara':'Matikan suara';$('snd').blur()};
@@ -154,6 +155,7 @@ near=null;const q=Q_[step],tg=q&&q[1],tn=npcs.find(n=>n.n==tg),tp=tg&&(tn?[tn.g.
 if(play){for(const n of npcs){const g=n.g;if(!g.visible)continue;const dx=p.x-g.position.x,dz=p.z-g.position.z;g.rotation.y=Math.atan2(dx,dz);if(Math.hypot(dx,dz)<1.5)near=n}if(tp&&Math.hypot(p.x-tp[0],p.z-tp[1])<1.5)near={n:tg}}
 $('act').hidden=!near||!$('dlg').hidden;if(near)$('act').textContent=(spot[near.n]?'Periksa ':'Ngobrol dengan ')+near.n;
 mark.visible=play&&!!tp;if(tp){mark.position.set(tp[0],tn?3.6:2.4,tp[1]);mark.rotation.y=now/500}
+v.set(p.x,3.35,p.z).project(C);$('tag').style.left=(v.x+1)/2*innerWidth+'px';$('tag').style.top=(1-v.y)/2*innerHeight+'px';
 R.render(S,C)});
 </script><script src="game-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
