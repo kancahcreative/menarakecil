@@ -1,0 +1,161 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Surat Terakhir Ayah: Rumah Alya</title>
+<meta name="claude:search" content="Game cerita 3D bergaya drama animasi Surat Terakhir Ayah. Buat tamu sendiri, datang tahlilan di rumah Alya, ngobrol dengan tokoh, dan cari petunjuk. Untuk satu pemain.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#2b1f3a;font:500 15px Poppins,sans-serif;color:#2a1420}
+canvas{display:block;touch-action:none}
+#m{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,94vw);background:#f4e8c9;border:3px solid #2a1420;border-radius:18px;padding:14px;display:grid;gap:10px;max-height:62%;overflow:auto}
+h1{font-size:20px;color:#8e2438}
+input,button{font:inherit;border:2px solid #2a1420;border-radius:10px;padding:8px 10px;background:#fff;color:#2a1420;cursor:pointer}
+.r{display:flex;gap:6px}#c button{font-size:12px}#act,#dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px))}#dlg{width:min(460px,94vw);background:#f4e8c9;border:3px solid #2a1420;border-radius:16px;padding:14px;display:grid;gap:8px}[hidden]{display:none!important}.r button{flex:1;padding:8px 2px}.r button[aria-pressed=true]{background:#8e2438;color:#fff}
+.s button{height:34px}.s button[aria-pressed=true]{outline:4px solid #1f8f86}
+#go{background:#1f8f86;color:#fff;font-weight:700}
+#tag{position:fixed;transform:translate(-50%,-100%);background:#f4e8c9;border-radius:8px;padding:2px 10px;white-space:nowrap;pointer-events:none}
+#tip{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;color:#fff;display:none}
+</style></head><body>
+<button id="snd" hidden style="position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px))">Matikan suara</button><button id="act" hidden></button><div id="dlg" hidden><b id="who"></b><p id="say"></p><button id="ok">Lanjut</button><div class="r" id="pil" hidden><button id="p1">Buka pintunya</button><button id="p2">Tetap tutup</button></div></div><div id="tag" hidden></div><div id="tip"><b id="bab"></b><br>Geser layar atau WASD untuk jalan</div>
+<div id="net" style="position:fixed;left:10px;bottom:8px;color:#fff"></div><div id="m"><a href="index.html">Kembali ke Menara Kecil</a><h1>Tahlilan di rumah Alya</h1>
+<input id="n" maxlength="14" placeholder="Nama kamu" aria-label="Nama kamu">
+<div class="r" id="c"></div><div class="r s" id="k" title="Warna kulit"></div><div class="r s" id="b" title="Warna baju"></div>
+<button id="go">Datang tahlilan</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new T.Scene;S.background=new T.Color('#2b1f3a');
+const C=new T.PerspectiveCamera(42,1,.1,100);
+S.add(new T.HemisphereLight('#fff1e4','#6a4560',.8));const L=new T.DirectionalLight('#ffe2c4',.45);L.position.set(3,8,6);S.add(L);
+const gm=new T.DataTexture(new Uint8Array([165,165,165,225,225,225,255,255,255]),3,1,T.RGBFormat);gm.minFilter=gm.magFilter=T.NearestFilter;gm.needsUpdate=true;
+const mats={},M=c=>mats[c]||(mats[c]=new T.MeshToonMaterial({color:c,gradientMap:gm})),ink=new T.MeshBasicMaterial({color:'#241019',side:T.BackSide});
+function add(p,g,c,x,y,z,o){const m=new T.Mesh(g,M(c));m.position.set(x,y,z);p.add(m);if(o){const e=new T.Mesh(g,ink);e.scale.setScalar(o);m.add(e)}return m}
+const B=(w,h,d)=>new T.BoxGeometry(w,h,d),Y=(a,b,h)=>new T.CylinderGeometry(a,b,h,20),Q=r=>new T.SphereGeometry(r,28,20);
+const box=(w,h,d,c,x,y,z,o)=>add(S,B(w,h,d),c,x,y,z,o);
+// ruangan
+box(12,.2,10,'#7a4438',0,-.1,0);for(let z=-4;z<5;z++)box(12,.01,.03,'#5c3029',0,.01,z);
+box(12,5,.2,'#6b4d75',0,2.5,-5);box(.2,5,10,'#5d4268',-6,2.5,0);box(.2,5,10,'#5d4268',6,2.5,0);box(12,.18,.06,'#5c3029',0,.09,-4.86);
+// jendela malam
+box(2.5,2.3,.1,'#6d3a33',-2.6,2.7,-4.86);box(2.2,2,.1,'#1f2c55',-2.6,2.7,-4.82);box(.08,2,.1,'#6d3a33',-2.6,2.7,-4.76);box(2.2,.08,.1,'#6d3a33',-2.6,2.7,-4.76);
+add(S,Q(.22),'#eef0ff',-3.1,3.2,-4.76).scale.z=.2;
+[-4.15,-1.05].forEach(x=>{box(.55,4.3,.22,'#96304a',x,2.25,-4.7,1.03).rotation.z=x<-3?-.04:.04});
+// pintu
+box(1.9,3.6,.12,'#5a2f2b',1.2,1.8,-4.86);box(1.6,3.4,.14,'#7b4234',1.2,1.7,-4.83);[2.5,1].forEach(y=>box(1.1,1.15,.05,'#8d4e3c',1.2,y,-4.74,1.03));add(S,Q(.09),'#e8b84a',1.8,1.75,-4.7,1.2);
+// foto ayah berpita hitam
+box(1.2,1.5,.1,'#d99a3d',3.8,2.8,-4.84,1.04);box(.95,1.25,.1,'#f0dfbd',3.8,2.8,-4.8);add(S,Q(.26),'#d99a70',3.8,2.9,-4.72).scale.z=.2;add(S,Q(.28),'#1c1418',3.8,3.08,-4.75).scale.set(1,.6,.2);box(.5,.4,.04,'#3f74ad',3.8,2.42,-4.73);box(.12,.8,.05,'#140b0f',3.35,3.3,-4.7).rotation.z=-.8;
+// meja laci + akta
+box(1.9,.14,.9,'#8d4e3c',4.6,1.1,-3.6,1.03);box(1.7,.4,.75,'#7b4234',4.6,.82,-3.6,1.03);add(S,Q(.07),'#e8b84a',4.6,.82,-3.18);[[3.8,-3.95],[5.4,-3.95],[3.8,-3.25],[5.4,-3.25]].forEach(p=>box(.12,.65,.12,'#5a2f2b',p[0],.32,p[1]));box(.5,.02,.65,'#f4e8c9',4.3,1.19,-3.6);
+// sofa dan karpet
+box(1.3,.55,3,'#3d5878',-5,.45,-.8,1.02);box(.4,1.2,3,'#34496a',-5.65,.9,-.8,1.02);[-2.35,.75].forEach(z=>box(1.4,.85,.3,'#34496a',-5,.6,z,1.03));
+add(S,Y(2.2,2.2,.03),'#96304a',0,.02,0);add(S,Y(1.9,1.9,.035),'#b8784f',0,.025,0);
+const solid=[[4.6,-3.6,1.3,.8],[-5.1,-.8,1,1.8]];
+const npcs=[];
+// tokoh
+const chars=[{t:'Pendek',h:'short'},{t:'Peci',h:'peci'},{t:'Panjang',h:'long'},{t:'Sanggul',h:'bun'},{t:'Kerudung',h:'hijab'}],shirts=['#3f6da6','#4c7a4a','#6d4a8c','#efe4cf','#33303c'];
+const skins=['#f2c09a','#dc9f7a','#b97d5c','#8a5638'];let ci=0,si=1,bi=0,me;
+const blush=new T.MeshBasicMaterial({color:'#d9606a',transparent:true,opacity:.45});
+const dark=(c,f)=>'#'+new T.Color(c).multiplyScalar(f).getHexString();
+function wavy(g,a){const q=g.attributes.position,u=new T.Vector3;for(let i=0;i<q.count;i++){u.fromBufferAttribute(q,i);u.multiplyScalar(1+a*Math.sin(u.x*13+u.y*5)*Math.cos(u.y*9+u.z*11));q.setXYZ(i,u.x,u.y,u.z)}g.computeVertexNormals();return g}
+function make(d,k){const me=new T.Group;S.add(me);const hc=d.h=='long'?'#2b1c36':'#1e171f',o=1.045;
+const legs=[-.16,.16].map(x=>{const g=new T.Group;g.position.set(x,.9,0);me.add(g);add(g,Y(.14,.11,.85),d.p,0,-.43,0,o);add(g,Q(.14),'#2a1a20',0,-.84,.06,o).scale.set(1,.6,1.4);return g});
+if(d.h=='bun')add(me,Y(.3,.38,.75),d.p,0,.6,0,1.04);
+const body=new T.LatheGeometry([[0,.86],[.31,.88],[.32,1.12],[.39,1.5],[.35,1.66],[.15,1.76],[0,1.77]].map(a=>new T.Vector2(a[0],a[1])),28);
+add(me,body,d.s,0,0,0,1.035).scale.z=.75;
+[-1,1].forEach(i=>add(me,B(.075,.38,.05),dark(d.s,.65),i*.075,1.58,.27).rotation.z=-i*.4);
+[[1.35,.275],[1.15,.255],[.96,.245]].forEach(a=>add(me,Q(.038),'#e8b84a',0,a[0],a[1],1.25));
+const arms=[-1,1].map(i=>{const g=new T.Group;g.position.set(i*.34,1.6,0);g.rotation.z=i*.17;me.add(g);add(g,Q(.13),d.s,0,0,0,o);add(g,Y(.125,.095,.7),d.s,0,-.35,0,o);add(g,Q(.11),k,0,-.76,0,1.08).scale.set(.9,1.15,.9);add(g,Q(.048),k,-i*.08,-.73,.05,1.15);return g});
+add(me,Y(.14,.15,.3),k,0,1.83,0,1.06);const h=new T.Group;h.position.y=2.42;me.add(h);
+add(h,Q(.6),k,0,0,0,1.03).scale.set(1,1.03,.95);[-.6,.6].forEach(x=>add(h,Q(.11),k,x,-.06,0,1.1).scale.z=.6);
+[-1,1].forEach(i=>{const e=new T.Group;e.position.set(i*.225,-.005,.535);e.rotation.y=i*.33;h.add(e);
+add(e,Q(.135),'#f6f0ee',0,0,0).scale.set(1.12,.82,.3);add(e,Q(.085),'#5b2d20',-i*.01,-.005,.025).scale.z=.3;add(e,Q(.048),'#14090c',-i*.01,-.005,.045).scale.z=.3;add(e,Q(.024),'#ffffff',.025,.035,.063);
+const lid=add(e,new T.TorusGeometry(.15,.026,8,24,Math.PI*.82),'#1a0e14',0,-.005,.035);lid.rotation.z=Math.PI*.09;lid.scale.y=.76;
+add(h,B(.27,.065,.05),'#1c1018',i*.23,.24,.555).rotation.set(0,i*.35,i*(d.b||.08));
+const c=new T.Mesh(Q(.095),blush);c.position.set(i*.36,-.18,.44);c.rotation.y=i*.65;c.scale.set(1,.65,.2);h.add(c)});
+add(h,Q(.055),dark(k,.93),0,-.13,.575);
+if(d.m){[-1,1].forEach(i=>add(h,Q(.07),'#1c1018',i*.07,-.24,.545).scale.set(1.5,.5,.5));add(h,new T.TorusGeometry(.085,.022,8,16,Math.PI*.8),'#8e3a44',0,-.41,.475).rotation.z=Math.PI*.1}
+else{add(h,Q(.085),'#5e1822',0,-.31,.515).scale.set(1,.65,.3);add(h,B(.09,.022,.02),'#ffffff',0,-.28,.543)}
+const sh=d.h=='short'||d.h=='peci',v=d.h=='hijab',hh=v?dark(d.s,.75):hc;
+const cap=add(h,wavy(new T.SphereGeometry(.655,48,24,0,Math.PI*2,0,Math.PI*(sh?.38:.36)),d.h=='long'?.035:.008),hh,0,.02,-.02,1.03);cap.rotation.set(-.27,0,d.h=='long'?.08:0);
+add(h,wavy(new T.SphereGeometry(v?.67:.65,40,28,Math.PI,Math.PI,0,Math.PI*(v?.85:.68)),v?0:.03),hh,0,0,-.03,1.03);
+if(v){[-1,1].forEach(i=>add(h,Q(.25),hh,i*.54,-.25,0,1.04).scale.set(.65,1.9,1.1));add(h,Y(.3,.55,.45),hh,0,-.74,-.02,1.03).scale.z=.8}
+if(d.h=='peci')add(h,Y(.44,.48,.32),'#17121a',0,.62,-.04,1.05);
+const tuft=(r,x,y,z,sx,sy,sz)=>add(h,wavy(new T.SphereGeometry(r,32,24),.07),hc,x,y,z,1.045).scale.set(sx,sy,sz);
+if(d.h=='long'){[-1,1].forEach(i=>{tuft(.3,i*.56,-.22,-.03,.75,1.9,1);tuft(.26,i*.54,-.75,0,.85,1.6,.8)});tuft(.52,0,-.45,-.32,1.25,1.65,.55);tuft(.22,-.27,.46,.34,1.6,.7,.9)}
+if(d.h=='bun')tuft(.29,0,.75,-.15,1,.95,1);
+if(sh){tuft(.24,-.15,.5,.24,1.7,.8,1.2);[-1,1].forEach(i=>tuft(.15,i*.54,.18,.1,.7,1.5,1))}
+me.userData={legs,arms};return me}
+function build(){if(me)S.remove(me);me=make({h:chars[ci].h,s:shirts[bi],p:'#2f3554'},skins[si]);me.position.set(0,0,1.6)}
+// suara: nada sedih + hujan, dibuat langsung di browser
+let ac,vol;function music(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;vol=ac.createGain();vol.gain.value=.8;vol.connect(ac.destination);
+const buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),n=buf.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
+const rain=ac.createBufferSource(),lp=ac.createBiquadFilter(),rg=ac.createGain();rain.buffer=buf;rain.loop=true;lp.frequency.value=1400;rg.gain.value=.045;rain.connect(lp);lp.connect(rg);rg.connect(vol);rain.start();
+const echo=ac.createDelay(1),fb=ac.createGain();echo.delayTime.value=.45;fb.gain.value=.35;echo.connect(fb);fb.connect(echo);echo.connect(vol);
+const note=(f,at,len,g,type)=>{const q=ac.createOscillator(),e=ac.createGain();q.type=type;q.frequency.value=f;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(g,at+(len>4?1.5:.03));e.gain.exponentialRampToValueAtTime(.001,at+len);q.connect(e);e.connect(vol);e.connect(echo);q.start(at);q.stop(at+len)};
+const bars=[[110,440,523,659,523],[87.3,440,523,698,659],[130.8,392,523,659,587],[82.4,415,494,659,494]];let i=0,next=ac.currentTime+.2;
+setInterval(()=>{while(next<ac.currentTime+1){const c=bars[i++%4];note(c[0],next,4.6,.11,'sine');note(c[0]*1.5,next,4.6,.04,'sine');c.slice(1).forEach((f,j)=>note(f,next+j,2.2,.09,'triangle'));next+=4}},300)}
+function pick(id,list,cur,set,style){const e=document.getElementById(id);list.forEach((v,i)=>{const b=document.createElement('button');style(b,v,i);b.setAttribute('aria-pressed',i==cur);b.onclick=()=>{[...e.children].forEach(x=>x.setAttribute('aria-pressed',x==b));set(i);build()};e.append(b)})}
+pick('c',chars,ci,i=>ci=i,(b,v)=>b.textContent=v.t);
+pick('b',shirts,bi,i=>bi=i,(b,v,i)=>{b.style.background=v;b.setAttribute('aria-label','Warna baju '+(i+1))});
+pick('k',skins,si,i=>si=i,(b,v,i)=>{b.style.background=v;b.setAttribute('aria-label','Warna kulit '+(i+1))});
+build();
+const $=id=>document.getElementById(id);
+[['Alya','long','#1f817c',-1.6,-2,.08],['Ibu Sari','bun','#a82f45',2.4,-2.4,.12],['Ratih','long','#efdfc4',-3.2,1,.15]].forEach(a=>{const g=make({h:a[1],s:a[2],p:a[1]=='bun'?'#7c2033':a[0]=='Ratih'?'#c4ad92':'#2f3554',b:a[5]},skins[1]);g.position.set(a[3],0,a[4]);npcs.push({n:a[0],g});solid.push([a[3],a[4],.65,.55])});
+const mark=add(S,new T.OctahedronGeometry(.18),'#ffd24a',0,0,0,1.2);mark.visible=false;
+box(.22,.05,.4,'#15101c',-5,.76,-.4,1.15);
+const twin=make({h:'long',s:'#c8921f',p:'#2f3554'},skins[1]);twin.position.set(1.2,0,-4.2);twin.visible=false;npcs.push({n:'Perempuan itu',g:twin});
+const spot={'Laci meja':[4.6,-3],'Foto Ayah':[3,-4.1],'Jendela':[-2.6,-4.1],'HP di sofa':[-4,-.5],'Pintu':[1.2,-3.9]};
+const bab=['Bab 1. Tahlilan','Bab 2. Surat Ayah','Bab 3. Nomor tak dikenal','Bab 4. Jam 23.47','Bab 5. Di depan pintu'];
+// [bab, tujuan, dialog]
+const Q_=[
+[0,'Alya',[['Alya','Kamu datang juga. Tadi Ibu buru-buru mengunci sesuatu. Tolong cek laci meja dekat foto Ayah.']]],
+[0,'Laci meja',[['Kamu','Ada akta nikah. Hendra Wijaya dan Ratih Kusuma, 12 Maret 1999.']]],
+[0,'Alya',[['Alya','Ratih… istri Ayah?'],['Ibu Sari','Jangan kamu bongkar aibnya! Sini, kasih ke Ibu!'],['Ratih','Tutup pintunya. Sudah waktunya dia tahu.']]],
+[1,'Foto Ayah',[['Kamu','Di balik bingkai terselip surat: “Surat Terakhir Ayah”.'],['Surat','Ratih bukan selingkuhan Ayah. Dia istri Ayah. Dan dia ibu kandungmu, Alya.']]],
+[1,'Ratih',[['Ratih','Malam Alya lahir, saya pingsan. Waktu sadar, anak saya sudah dibawa.'],['Ratih','Hendra pernah menulis buat saya. Coba lihat di dekat jendela.']]],
+[1,'Jendela',[['Surat untuk Ratih','Anak kita masih hidup. Kalau terjadi sesuatu sama aku, jangan percaya siapa pun di rumah itu.']]],
+[2,'HP di sofa',[['Nomor tidak dikenal','Halo, Alya. Akhirnya kita ketemu.'],['Kamu','Wajahnya… sama persis dengan Alya.'],['Nomor tidak dikenal','Ayah meninggal bukan karena sakit.']]],
+[2,'Alya',[['Alya','Aku punya saudara kembar?'],['Ratih','Matikan teleponnya, Alya.']]],
+[2,'Ibu Sari',[['Ibu Sari','Ibu titipkan dia ke bidan malam itu. Ibu nggak sanggup urus dua.']]],
+[3,'HP di sofa',[['Pesan suara Ayah, 23.47','Kalau besok Ayah nggak angkat… cari Alya. Jaga kakakmu.']]],
+[3,'Alya',[['Alya','Ibu yang larang Ayah diperiksa. Kenapa?'],['Kamu','Ada ketukan. Tiga kali.']]],
+[4,'Pintu',[['Perempuan itu','Tiap lebaran aku duduk di pintu, nunggu orang yang nggak pernah datang.'],['Perempuan itu','Sekarang aku yang datang. Kamu percaya siapa?']]]];
+let step=0,near=null,lines=[],li=0;try{step=Math.min(+localStorage.bab||0,Q_.length-1)}catch(e){}
+const hemi=S.children.find(o=>o.isHemisphereLight),title=$('bab');
+function scene(){const c=Q_[Math.min(step,Q_.length-1)][0];title.textContent=bab[c];hemi.intensity=[.8,.65,.4,.48,.55][c];L.intensity=[.45,.3,.15,.25,.3][c];S.background.set(c>1?'#140d1f':'#2b1f3a');twin.visible=c==4}
+function show(){const l=lines[li];$('who').textContent=l[0];$('say').textContent=l[1]}
+function open_(){$('dlg').hidden=false;drag=null;vx=vz=0;show()}
+function talk(){if(!near||!$('dlg').hidden)return;const q=Q_[step];li=0;
+if(q&&near.n==q[1]){lines=q[2].slice();step++;try{localStorage.bab=step}catch(e){}}
+else lines=[[near.n,near.n=='Ibu Sari'?'Doakan saja almarhum. Nggak usah tanya macam-macam.':near.n=='Ratih'?'Saya cuma mau mendoakan Mas Hendra.':near.n=='Alya'?'Cari terus, ya. Ikuti tanda kuning.':'…']];open_()}
+const end_=(t)=>{step=0;try{localStorage.bab=0}catch(e){}lines=[['Tamat',t],['Tamat','Terima kasih sudah datang. Tutup untuk main lagi dari awal.']];li=0;$('pil').hidden=true;$('ok').hidden=false;show()};
+$('p1').onclick=()=>end_('Alya membuka pintu dan memeluk adiknya. Soal kematian Ayah, mereka cari jawabannya berdua.');
+$('p2').onclick=()=>end_('Pintu tetap tertutup. Di luar hujan. HP bergetar: “Kakak sama saja dengan mereka.”');
+$('act').onclick=talk;
+$('ok').onclick=()=>{$('ok').blur();if(++li<lines.length)return show();if(step==Q_.length){li--;$('say').textContent='Kamu bantu Alya memutuskan:';$('ok').hidden=true;$('pil').hidden=false;return}$('dlg').hidden=true;scene()};
+addEventListener('keydown',e=>{if(play&&e.code=='KeyE')talk()});scene();
+try{$('n').value=localStorage.nama||''}catch(e){}
+$('go').onclick=()=>{music();$('snd').hidden=false;const n=$('n').value.trim()||'Tamu';try{localStorage.nama=n}catch(e){}$('tag').textContent=n;$('tag').hidden=false;$('m').hidden=true;$('m').style.display='none';$('tip').style.display='block';play=true;document.activeElement.blur()};
+addEventListener('keydown',e=>{keys[e.code]=1});addEventListener('keyup',e=>{keys[e.code]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;drag=null});
+$('snd').onclick=()=>{if(!ac)return;const on=vol.gain.value>0;vol.gain.value=on?0:.8;$('snd').textContent=on?'Nyalakan suara':'Matikan suara';$('snd').blur()};
+const cv=R.domElement;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag){vx=(e.clientX-drag[0])/50;vz=(e.clientY-drag[1])/50}};cv.onpointerup=cv.onpointercancel=()=>{drag=null;vx=vz=0};
+const size=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',size);size();
+const hit=(x,z)=>Math.abs(x)>5.5||z<-4.4||z>4.5||solid.some(s=>Math.abs(x-s[0])<s[2]&&Math.abs(z-s[1])<s[3]);
+const v=new T.Vector3,look=new T.Vector3(0,1.6,0);
+R.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000||0,.05);last=now;const p=me.position;
+let x=0,z=0;if(play&&$('dlg').hidden){x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+(drag?vx:0);z=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+(drag?vz:0)}
+const l=Math.hypot(x,z);if(l>.15){const f=Math.min(l,1)*3.2*dt/l;if(!hit(p.x+x*f,p.z))p.x+=x*f;if(!hit(p.x,p.z+z*f))p.z+=z*f;
+const a=Math.atan2(x,z)-me.rotation.y;me.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*12);t+=dt*9}else t=0;
+const {legs,arms}=me.userData,w=Math.sin(t)*.55;legs[0].rotation.x=w;legs[1].rotation.x=-w;arms[0].rotation.x=-w;arms[1].rotation.x=w;
+const tall=C.aspect<1;
+if(play){C.position.lerp(v.set(p.x*.6,4,p.z+(tall?10:7)),.08);look.lerp(v.set(p.x*.8,1.5,p.z-1),.1)}
+else{C.position.set(0,2.7,tall?9.5:7);look.set(0,tall?.5:.85,1)}
+C.lookAt(look);
+near=null;const q=Q_[step],tg=q&&q[1],tn=npcs.find(n=>n.n==tg),tp=tg&&(tn?[tn.g.position.x,tn.g.position.z]:spot[tg]);
+if(play){for(const n of npcs){const g=n.g;if(!g.visible)continue;const dx=p.x-g.position.x,dz=p.z-g.position.z;g.rotation.y=Math.atan2(dx,dz);if(Math.hypot(dx,dz)<1.5)near=n}if(tp&&Math.hypot(p.x-tp[0],p.z-tp[1])<1.5)near={n:tg}}
+$('act').hidden=!near||!$('dlg').hidden;if(near)$('act').textContent=(spot[near.n]?'Periksa ':'Ngobrol dengan ')+near.n;
+mark.visible=play&&!!tp;if(tp){mark.position.set(tp[0],tn?3.6:2.4,tp[1]);mark.rotation.y=now/500}
+R.render(S,C)});
+</script><script src="game-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script src="online.js"></script>
+</body></html>

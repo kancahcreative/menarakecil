@@ -29,8 +29,17 @@
       plainTitle: 'Alya Punya Kembaran?',
       description: 'Pertanyaan Alya belum selesai. Setelah surat terakhir ayahnya, muncul satu kemungkinan yang jauh lebih sulit dipercaya: bagaimana kalau selama ini ada seseorang yang memiliki wajah sepertinya?',
       url: 'https://www.instagram.com/reel/Dhp3xcAR0zD/',
-      label: 'PART 02 / EPISODE TERBARU',
+      label: 'PART 02 / EPISODE SEBELUMNYA',
       poster: 'assets/surat-terakhir-ayah-part-02.webp'
+    },
+    3: {
+      title: 'SIAPA TUKAR<br><span>OBAT AYAH?</span>',
+      plainTitle: 'Siapa Tukar Obat Ayah?',
+      description: 'Ayah ternyata meninggal bukan karena sakit. Saat rahasia malam kelahiran Alya terbongkar, satu pertanyaan muncul: siapa yang menukar obat Ayah?',
+      url: 'https://www.instagram.com/reel/DhrqcWdRjCr/',
+      youtube: 'https://www.youtube.com/shorts/w6hoS9K-nqU',
+      label: 'PART 03 / EPISODE TERBARU',
+      poster: 'assets/surat-terakhir-ayah-part-03.webp'
     }
   };
 
@@ -54,6 +63,8 @@
     if (description) description.textContent = episode.description;
     if (status) status.textContent = episode.label;
     if (watchLink) watchLink.href = episode.url;
+    const yt = document.getElementById('watch-youtube');
+    if (yt) yt.href = episode.youtube || 'https://www.youtube.com/@menarakecilid';
     if (posterPartLabel) posterPartLabel.textContent = `PART ${String(part).padStart(2, '0')}`;
     if (poster) {
       if (episode.poster && poster.getAttribute('src') !== episode.poster) poster.src = episode.poster;

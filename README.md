@@ -24,7 +24,7 @@ Countdown menghitung rilis berikutnya setiap hari pukul 18.00 WIB menggunakan zo
 
 - Instagram: `https://www.instagram.com/menarakecil/`
 - YouTube: `https://www.youtube.com/@menarakecilid`
-- TikTok pada saat ini diset ke `@menarakecil`; konfirmasi handle resmi sebelum publikasi bila berbeda.
+- TikTok pada saat ini diset ke `@menarakecil.id`; konfirmasi handle resmi sebelum publikasi bila berbeda.
 
 ## Kontak
 
